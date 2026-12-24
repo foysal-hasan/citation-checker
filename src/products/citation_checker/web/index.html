@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citation checker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="citations.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>Citation checker</strong>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main class="desk">
+  <aside aria-label="Checks">
+    <button id="new" type="button" class="main">New check</button>
+    <ul id="checks" class="picks"></ul>
+    <button id="older" type="button" class="link" hidden>Show older</button>
+  </aside>
+  <section id="start" class="sheet" hidden>
+    <h1>Does the source say that?</h1>
+    <p>Add a draft and the text of its sources. Each cited sentence is put next to what its source says, and numbers that the source does not have are marked.</p>
+    <form id="add" class="stack">
+      <label>Title <input name="title" maxlength="200"></label>
+      <label>Draft <textarea name="draft" rows="12" maxlength="500000" required aria-describedby="format"></textarea></label>
+      <small id="format">Write citations as [@key], [@a; @b], [1] or [1-3].</small>
+      <h3>Sources</h3>
+      <ul id="sources" class="sources"></ul>
+      <label class="file">Add text files <input id="files" type="file" accept=".txt,.md,text/plain" multiple></label>
+      <small>The file name without its ending is the citation key: smith2020.txt answers [@smith2020]. Convert PDF files to text first.</small>
+      <details id="paste"><summary>Paste a source</summary>
+        <label>Citation key <input id="key" maxlength="200"></label>
+        <label>Text <textarea id="body" rows="6"></textarea></label>
+        <button id="add-source" type="button">Add source</button>
+      </details>
+      <label class="tick"><input name="ai" type="checkbox"> Also let the AI judge each citation. This sends the cited sentences and sources to Anthropic.</label>
+      <div class="row"><button class="main">Check citations</button><button id="example" type="button">Use an example</button></div>
+    </form>
+  </section>
+  <section id="check" class="sheet" tabindex="-1" aria-label="Check" hidden>
+    <h1 id="title"></h1>
+    <small id="added"></small>
+    <div id="state"></div>
+    <div id="filters" class="filters" role="group" aria-label="Show citations"></div>
+    <ol id="citations" class="citations"></ol>
+    <button id="more" type="button" hidden>Show more</button>
+    <div class="row"><button id="again" type="button">Check a corrected draft</button><button id="delete" type="button">Delete check</button></div>
+  </section>
+</main>
+</body>
+</html>
